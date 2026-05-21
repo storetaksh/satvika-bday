@@ -340,54 +340,41 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
                             : "opacity-0 -translate-y-8 pointer-events-none"}`}
                     >
                         <p className={`font-serif uppercase tracking-[0.25em] text-[8px] md:text-[10px] mt-12 mb-4 font-bold ${t.textMuted}`}>
-                            WE ARE DELIGHTED TO INVITE YOU
+                            YOU ARE CORDIALLY INVITED TO
                         </p>
 
-                        <h1 className={`font-script text-[72px] md:text-[90px] leading-[0.7] drop-shadow-sm mb-4 ${t.textMain}`}>
-                            Birthday
+                        <h1 className={`font-script text-[64px] md:text-[80px] leading-[1] drop-shadow-sm mb-2 text-[#9c2b2e]`}>
+                            Kaushiki Satvika's
                         </h1>
 
-                        <span className={`text-2xl md:text-3xl my-2 block font-serif ${t.textAccent}`}>&amp;</span>
-
-                        <h2 className={`font-serif uppercase tracking-[0.2em] text-sm md:text-base font-bold drop-shadow-sm mb-6 ${t.textMuted}`}>
-                            {weddingData?.person?.name || groomFirstName}
+                        <h2 className={`font-serif uppercase tracking-[0.2em] text-lg md:text-xl font-bold drop-shadow-sm mb-6 ${t.textMuted}`}>
+                            Birthday Celebration
                         </h2>
 
-                        <p className={`font-sans font-light tracking-[0.1em] text-[8px] md:text-[10px] uppercase leading-loose max-w-[240px] md:max-w-xs ${t.textMuted}`}>
-                            JOIN US FOR THE PARTY<br />
-                            A DAY OF JOY & HAPPINESS<br />
-                            WE WOULD LOVE TO SEE YOU THERE
+                        <p className={`font-sans font-light tracking-[0.05em] text-[11px] md:text-sm leading-loose max-w-[280px] md:max-w-md ${t.textMuted} mb-6 italic`}>
+                            Another year older, another year bolder!<br />
+                            Join us for an evening filled with laughter, <br />
+                            good company, and unforgettable memories <br />
+                            as we celebrate Kaushiki's special day.
                         </p>
 
-                        <div className={`mt-8 font-serif uppercase tracking-[0.15em] text-[8px] font-bold ${t.textMuted}`}>
-                            {weddingData?.wedding?.displayDate || "MADRUTEN PLAH"}
+                        <div className={`mt-4 font-serif uppercase tracking-[0.2em] text-lg md:text-xl font-bold text-[#c69a53] drop-shadow-sm`}>
+                            {weddingData?.celebrations?.[0]?.date || "May 28, 2026"}
                         </div>
                     </div>
 
-                    {/* SECTION 1: THE EVENT DETAILS & TIMER */}
-                    <div className={`absolute inset-0 pt-10 pb-16 flex flex-col items-center justify-center text-center px-6 transition-all duration-1000 ease-out ${activeIndex === 1 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
-                        <div className={`w-full h-4 bg-[url('/assets/images/line-break.png')] bg-contain bg-center bg-no-repeat mb-4 opacity-70`} />
+                    {/* SECTION 1: THE EVENT DETAILS */}
+                    <div className={`absolute inset-0 pt-10 pb-16 flex flex-col items-center justify-center text-center px-8 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 1 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
+                        <div className={`w-full h-4 bg-[url('/assets/images/line-break.png')] bg-contain bg-center bg-no-repeat mb-6 opacity-70`} />
 
-                        <p className={`font-script text-4xl md:text-5xl mb-3 text-[#9c2b2e]`}>The Celebration</p>
-                        <p className={`font-sans font-light text-xs md:text-sm tracking-wide max-w-[280px] md:max-w-xs mb-4 text-stone-600`}>
-                            Join us for a magical evening filled with joy, laughter, and unforgettable memories as we celebrate Kaushiki's Birthday!
-                        </p>
-
-                        <CountdownTimer targetDate={weddingData?.celebrations?.[0]?.date || "2026-05-25T18:00:00"} />
-
-                        <div className={`w-full h-4 bg-[url('/assets/images/line-break.png')] bg-contain bg-center bg-no-repeat mt-4 opacity-70`} />
-                    </div>
-
-                    {/* SECTION 2: WHEN & WHERE */}
-                    <div className={`absolute inset-0 pt-10 pb-16 flex flex-col items-center justify-center text-center px-8 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 2 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
                         <p className={`font-script text-4xl md:text-5xl mb-6 text-[#9c2b2e]`}>When & Where</p>
 
                         <div className={`p-6 w-full max-w-sm rounded-lg bg-white/40 shadow-sm border border-[#c69a53]/20 backdrop-blur-sm`}>
                             <div className="flex flex-col items-center gap-2 mb-6">
                                 <Calendar className={`w-5 h-5 text-[#9c2b2e]`} strokeWidth={1.5} />
                                 <div className={`font-sans font-light tracking-widest text-xs md:text-sm text-stone-600 mt-1`}>
-                                    <span className={`font-serif uppercase tracking-widest text-base md:text-lg font-bold text-stone-800`}>{weddingData?.celebrations?.[0]?.date || "Saturday, September 24th"}</span><br />
-                                    {weddingData?.celebrations?.[0]?.time || "Two Thousand and Twenty-Six"}
+                                    <span className={`font-serif uppercase tracking-widest text-base md:text-lg font-bold text-stone-800`}>{weddingData?.celebrations?.[0]?.date || "May 28, 2026"}</span><br />
+                                    {weddingData?.celebrations?.[0]?.time || "07:00 PM Onwards"}
                                 </div>
                                 <a
                                     href={generateCalendarLink(weddingData?.celebrations?.[0])}
@@ -405,70 +392,64 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
                             <div className="flex flex-col items-center gap-2">
                                 <MapPin className={`w-5 h-5 text-[#9c2b2e]`} strokeWidth={1.5} />
                                 <div className={`font-sans font-light tracking-wide text-xs md:text-sm text-stone-600 mt-1`}>
-                                    <span className={`font-serif uppercase tracking-widest text-base md:text-lg font-bold text-stone-800`}>{weddingData?.celebrations?.[0]?.venue?.split(',')[0] || "The Conservatory"}</span><br />
-                                    {weddingData?.celebrations?.[0]?.venue?.split(',').slice(1).join(',').trim() || "123 Botanical Garden Way"}
+                                    <span className={`font-serif uppercase tracking-widest text-base md:text-lg font-bold text-stone-800`}>Venue</span><br />
+                                    3rd floor Indu Niketan, near Basawan park,<br/>
+                                    S.K. Puri, Boring canal road patna-800013
                                 </div>
-                                {weddingData?.celebrations?.[0]?.googleMapsUrl && (
-                                    <a
-                                        href={weddingData.celebrations[0].googleMapsUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className={`mt-2 px-5 py-2.5 rounded-full text-[9px] md:text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 bg-[#F1EEE5] text-[#9c2b2e] border border-[#9c2b2e]/20 hover:bg-[#9c2b2e] hover:text-white group`}
-                                    >
-                                        <MapPin className="w-3 h-3 md:w-3.5 md:h-3.5 group-hover:text-white" />
-                                        Get Directions
-                                    </a>
-                                )}
+                                <a
+                                    href={weddingData?.celebrations?.[0]?.googleMapsUrl || "https://maps.app.goo.gl/GHAGUH5AQbpnQeEz8"}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`mt-2 px-5 py-2.5 rounded-full text-[9px] md:text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 bg-[#F1EEE5] text-[#9c2b2e] border border-[#9c2b2e]/20 hover:bg-[#9c2b2e] hover:text-white group`}
+                                >
+                                    <MapPin className="w-3 h-3 md:w-3.5 md:h-3.5 group-hover:text-white" />
+                                    Get Directions
+                                </a>
                             </div>
                         </div>
+
+                        <div className={`w-full h-4 bg-[url('/assets/images/line-break.png')] bg-contain bg-center bg-no-repeat mt-6 opacity-70`} />
                     </div>
 
-                    {/* SECTION 3: RSVP & CONTACT */}
-                    <div className={`absolute inset-0 pt-16 pb-16 flex flex-col items-center justify-center text-center px-8 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 3 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
+                    {/* SECTION 2: RSVP & WISHES */}
+                    <div className={`absolute inset-0 pt-16 pb-16 flex flex-col items-center justify-center text-center px-8 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 2 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
                         <h2 className={`font-script text-5xl md:text-6xl mb-4 drop-shadow-sm text-[#9c2b2e]`}>RSVP</h2>
-                        <p className={`font-sans font-light text-xs md:text-sm tracking-wide leading-relaxed max-w-[280px] md:max-w-xs mb-8 text-stone-600`}>
-                            Please let us know if you'll be joining the celebration. We would love to have you with us!
-                        </p>
-
-                        <div className={`p-6 w-full max-w-sm rounded-lg bg-white/40 shadow-sm border border-[#c69a53]/20 backdrop-blur-sm mb-6`}>
-                            
-                            <a
-                                href={`https://wa.me/${weddingData?.contact?.phone?.[0]?.number?.replace(/\D/g,'') || '919097785207'}?text=${encodeURIComponent("Hi! I'm delighted to RSVP for Kaushiki's Birthday Party! 🎉")}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`w-full px-6 py-3.5 rounded-full text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 bg-[#25D366] text-white hover:bg-[#1ebd5a] hover:scale-[1.02] mb-6`}
-                            >
-                                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 md:w-5 md:h-5">
-                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                                </svg>
-                                WhatsApp RSVP
-                            </a>
-
-                            <div className={`w-16 h-px mx-auto mb-4 bg-gradient-to-r from-transparent via-[#c69a53]/40 to-transparent`}></div>
-
-                            <h4 className={`text-[9px] md:text-[10px] font-sans font-bold uppercase tracking-[0.2em] mb-3 text-stone-800`}>Reach Out</h4>
-                            {weddingData?.contact?.phone ? (
-                                <div className="space-y-3">
-                                    {weddingData.contact.phone.map((ph: any, i: number) => (
-                                        <div key={i} className={`font-serif text-xs tracking-widest text-stone-500`}>
-                                            <span className={`font-sans font-bold text-stone-700 text-[9px] md:text-[10px] tracking-wider uppercase`}>{ph.name}</span><br />
-                                            <a href={`tel:${ph.number}`} className="underline decoration-1 underline-offset-4 hover:opacity-70 transition-opacity mt-0.5 inline-block">
-                                                {ph.number}
-                                            </a>
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                <div className={`font-serif text-xs tracking-widest text-stone-500`}>
-                                    <span className={`font-sans font-bold text-stone-700 text-[9px] tracking-wider uppercase`}>Pritish</span><br />
-                                    <a href="tel:+919097785207" className="underline decoration-1 underline-offset-4 hover:opacity-70 transition-opacity mt-0.5 inline-block">
-                                        +91 9097 785 207
-                                    </a>
-                                </div>
-                            )}
+                        
+                        <div className="mb-4">
+                            <RSVPForm weddingData={weddingData} />
                         </div>
 
-                        <h3 className={`font-script text-5xl md:text-6xl mt-2 text-stone-800 opacity-80`}>See you there</h3>
+                        <div className={`w-32 h-px mx-auto my-6 bg-gradient-to-r from-transparent via-[#c69a53]/60 to-transparent`}></div>
+
+                        <p className={`font-sans font-light text-xs md:text-sm tracking-wide leading-relaxed max-w-[280px] md:max-w-xs mb-2 text-stone-600`}>
+                            Share your warmest wishes
+                        </p>
+                        <a 
+                            href={`https://wa.me/${weddingData?.contact?.whatsapp || '919097785207'}?text=${encodeURIComponent("Happy Birthday Kaushiki Satvika! 🎉 Wishing you all the best...")}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-serif text-sm md:text-base font-bold text-[#c69a53] underline decoration-1 underline-offset-4 hover:text-[#9c2b2e] hover:decoration-[#9c2b2e] transition-colors"
+                        >
+                            Send your Message Here
+                        </a>
+                    </div>
+
+                    {/* SECTION 3: TIMER & CLOSE */}
+                    <div className={`absolute inset-0 pt-16 pb-16 flex flex-col items-center justify-center text-center px-8 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 3 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
+                        <div className="p-8 w-full max-w-sm rounded-xl bg-white/40 shadow-[0_0_15px_rgba(198,154,83,0.3)] border-2 border-[#c69a53] backdrop-blur-sm relative overflow-hidden group">
+                            {/* Golden shiny animated border effect */}
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                            
+                            <p className={`font-script text-4xl md:text-5xl mb-4 text-[#9c2b2e]`}>The Countdown</p>
+                            
+                            <div className={`mt-2 mb-6 font-serif uppercase tracking-[0.2em] text-lg md:text-xl font-bold text-[#c69a53]`}>
+                                {weddingData?.celebrations?.[0]?.date || "May 28, 2026"}
+                            </div>
+
+                            <CountdownTimer targetDate={weddingData?.celebrations?.[0]?.date || "2026-05-28T19:00:00"} />
+                            
+                            <h3 className={`font-script text-3xl md:text-4xl mt-6 text-stone-800 opacity-80`}>See you there</h3>
+                        </div>
 
                         {/* HALF SEAL FOR CLOSING */}
                         <div className="absolute bottom-[-30px] md:bottom-[-40px] left-1/2 -translate-x-1/2 z-50">
@@ -476,26 +457,16 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
                                 onClick={onClose}
                                 className="relative flex items-center justify-center w-28 h-28 md:w-36 md:h-36 rounded-full group cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-all duration-300"
                             >
-                                {/* Minimal Royal Aura */}
-
                                 <div className="absolute inset-x-[-5%] inset-y-[-5%] -z-10 bg-[#BF953F] rounded-full mix-blend-screen animate-royal-glow" />
-
                                 <div className="absolute inset-[-30px] md:inset-[-40px] -z-10 border border-[#BF953F]/20 rounded-full pointer-events-none" />
-
                                 <img
                                     src="/assets/images/seal.png"
                                     alt="Close Envelope"
                                     className="w-full h-full object-contain pointer-events-none drop-shadow-md z-10 relative"
                                 />
-
-                                {/* Circular Instruction Text */}
                                 <div className="absolute inset-[-25px] md:inset-[-30px] z-0 pointer-events-none transition-opacity duration-1000 opacity-70 group-hover:opacity-100">
                                     <svg viewBox="0 0 200 200" className="w-full h-full animate-spin-slow origin-center overflow-visible">
-                                        <path
-                                            id="closeCirclePath"
-                                            d="M 100, 100 m -85, 0 a 85,85 0 1,1 170,0 a 85,85 0 1,1 -170,0"
-                                            fill="none"
-                                        />
+                                        <path id="closeCirclePath" d="M 100, 100 m -85, 0 a 85,85 0 1,1 170,0 a 85,85 0 1,1 -170,0" fill="none" />
                                         <text className={`text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] pointer-events-none ${t.sealOrbit}`}>
                                             <textPath href="#closeCirclePath" startOffset="25%" textAnchor="middle">
                                                 • Press here to reset •

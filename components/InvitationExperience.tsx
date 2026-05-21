@@ -96,7 +96,7 @@ export default function InvitationExperience({ weddingData }: { weddingData?: an
                 <p className="text-[#9c2b2e] font-sans text-[10px] md:text-xs tracking-[0.2em] font-medium uppercase">
                   You are invited to
                 </p>
-                <div className="relative w-[80%] max-w-[260px] md:max-w-[380px] flex justify-center items-center mix-blend-multiply my-4 md:my-6">
+                <div className="relative w-[95%] max-w-[320px] md:max-w-[380px] flex justify-center items-center mix-blend-multiply my-4 md:my-6">
                   <img src="/assets/images/top-event.svg" alt="Birthday Celebration" className="w-full h-auto object-contain" />
                 </div>
               </div>

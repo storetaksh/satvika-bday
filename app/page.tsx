@@ -6,27 +6,29 @@ export async function generateMetadata() {
   const baseUrl = weddingData.websiteUrl.endsWith('/') ? weddingData.websiteUrl.slice(0, -1) : weddingData.websiteUrl;
   const imageUrl = `${baseUrl}/assets/images/social-share.png`;
 
+  const title = `${weddingData.person?.name || 'Kaushiki Satvika'}'s ${weddingData.eventType || 'Birthday Celebration'}`;
+
   return {
     metadataBase: new URL(baseUrl),
-    title: `${weddingData.couple.groom.name} & ${weddingData.couple.bride.name} ${weddingData.eventType || 'Wedding'}`,
+    title: title,
     description: weddingData.messages.inviteText,
     openGraph: {
       type: 'website',
       url: baseUrl,
-      title: `${weddingData.couple.groom.name} & ${weddingData.couple.bride.name} ${weddingData.eventType || 'Wedding'}`,
+      title: title,
       description: weddingData.messages.inviteText,
       images: [
         {
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: `${weddingData.eventType || 'Wedding'} Invitation map snippet`
+          alt: `${title} Invitation`
         }
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${weddingData.couple.groom.name} & ${weddingData.couple.bride.name} ${weddingData.eventType || 'Wedding'} Invitation`,
+      title: title,
       description: weddingData.messages.inviteText,
       images: [imageUrl],
     }
