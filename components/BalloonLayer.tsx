@@ -76,16 +76,20 @@ export default function BalloonLayer({ isTriggered, count = 45, delayOffset = 0 
     return (
         <>
             <style>{`
+                .balloon-container {
+                    position: absolute;
+                    bottom: -150px;
+                    will-change: transform;
+                }
                 .imessage-balloon {
                     width: 60px;
                     height: 80px;
-                    position: absolute;
-                    bottom: -150px;
+                    position: relative;
                     border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
                     background: radial-gradient(circle at 65% 25%, var(--b-highlight) 5%, var(--b-base) 45%, var(--b-shadow) 100%);
                     box-shadow: inset -5px -5px 15px var(--b-shadow), 
                                 inset 5px 5px 15px rgba(255,255,255,0.4),
-                                0 0 15px var(--b-base); /* Outer glow */
+                                0 0 10px var(--b-base); /* Optimized glow */
                     will-change: transform;
                 }
                 .imessage-balloon::after {
@@ -105,33 +109,44 @@ export default function BalloonLayer({ isTriggered, count = 45, delayOffset = 0 
                         opacity: 1;
                     }
                     100% {
-                        transform: translateY(-120vh) scale(var(--b-scale));
+                        transform: translateY(-130vh) scale(var(--b-scale));
                         opacity: 1;
                     }
                 }
                 @keyframes swayBalloons {
-                    0% { margin-left: -20px; }
-                    100% { margin-left: 20px; }
+                    0% { transform: translateX(-20px); }
+                    100% { transform: translateX(20px); }
                 }
             `}</style>
-            <div className="absolute inset-0 pointer-events-none w-full h-full overflow-hidden">
+            <div className="absolute inset-0 pointer-events-none w-full h-full overflow-hidden" style={{ perspective: "1000px" }}>
                 {balloons.map((balloon) => (
                     <div
                         key={balloon.id}
-                        className="imessage-balloon"
+                        className="balloon-container"
                         style={{
-                            '--b-base': balloon.colorTheme.base,
-                            '--b-highlight': balloon.colorTheme.highlight,
-                            '--b-shadow': balloon.colorTheme.shadow,
                             '--b-scale': balloon.scale,
                             left: `${balloon.leftPosition}%`,
                             zIndex: balloon.zIndex,
                             filter: balloon.blur > 0 ? `blur(${balloon.blur}px)` : 'none',
+                            transform: `translateY(0) scale(${balloon.scale})`,
                             animation: isTriggered
-                                ? `floatUpBalloons ${balloon.floatDuration}s ${balloon.delay}s ease-in forwards, swayBalloons ${balloon.swayDuration}s ${balloon.delay}s infinite ease-in-out alternate`
+                                ? `floatUpBalloons ${balloon.floatDuration}s ${balloon.delay}s ease-in forwards`
                                 : 'none',
                         } as React.CSSProperties}
-                    />
+                    >
+                        <div
+                            className="imessage-balloon"
+                            style={{
+                                '--b-base': balloon.colorTheme.base,
+                                '--b-highlight': balloon.colorTheme.highlight,
+                                '--b-shadow': balloon.colorTheme.shadow,
+                                transform: "translateX(0)",
+                                animation: isTriggered
+                                    ? `swayBalloons ${balloon.swayDuration}s ${balloon.delay}s infinite ease-in-out alternate`
+                                    : 'none',
+                            } as React.CSSProperties}
+                        />
+                    </div>
                 ))}
             </div>
         </>

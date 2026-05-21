@@ -45,18 +45,18 @@ export default function RSVPForm({ weddingData }: { weddingData: any }) {
   }, [isRedirecting, countdown, whatsappUrl]);
 
   return (
-    <div className="w-full max-w-sm mx-auto p-6 bg-white/40 border border-[#c69a53]/30 rounded-xl backdrop-blur-md shadow-lg relative overflow-hidden">
+    <div className="w-full max-w-sm mx-auto p-5 md:p-6 bg-[#F4EFE6] rounded-xl shadow-xl relative overflow-hidden">
       {isRedirecting && (
-        <div className="absolute inset-0 z-50 bg-white/95 flex flex-col items-center justify-center p-6 text-center transition-all duration-500">
-          <div className="w-12 h-12 rounded-full border-4 border-[#c69a53]/30 border-t-[#c69a53] animate-spin mb-4"></div>
-          <h3 className="font-serif text-[#9c2b2e] text-xl font-bold mb-2">Sending RSVP...</h3>
-          <p className="font-sans text-stone-600 text-sm mb-6">Redirecting to WhatsApp in <span className="font-bold text-[#9c2b2e] text-lg">{countdown}</span>...</p>
+        <div className="absolute inset-0 z-50 bg-[#F4EFE6]/95 flex flex-col items-center justify-center p-5 text-center transition-all duration-500 backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-full border-4 border-[#9c2b2e]/30 border-t-[#9c2b2e] animate-spin mb-4"></div>
+          <h3 className="font-sans text-[#9c2b2e] text-lg font-bold mb-2 uppercase tracking-wider">Sending RSVP...</h3>
+          <p className="font-sans text-[#9c2b2e]/80 text-xs mb-5">Redirecting to WhatsApp in <span className="font-bold text-[#9c2b2e] text-sm">{countdown}</span>...</p>
           <button 
             onClick={() => {
               window.open(whatsappUrl, '_blank');
               setIsRedirecting(false);
             }}
-            className="px-6 py-2.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-bold bg-[#25D366] text-white hover:bg-[#1ebd5a] transition-colors shadow-md"
+            className="px-5 py-2 rounded-full text-[9px] uppercase tracking-[0.2em] font-bold bg-[#9c2b2e] text-[#F4EFE6] hover:bg-[#802225] transition-colors shadow-md"
           >
             Open WhatsApp Now
           </button>
@@ -65,37 +65,38 @@ export default function RSVPForm({ weddingData }: { weddingData: any }) {
 
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
         <div>
-          <label className="block text-[10px] md:text-xs font-sans tracking-[0.2em] uppercase mb-2 text-[#9c2b2e] font-bold">Your Name</label>
+          <label className="block text-[9px] md:text-[10px] font-sans tracking-[0.2em] uppercase mb-1.5 text-[#9c2b2e] font-bold">Name</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            className="w-full bg-white/50 border border-[#c69a53]/40 rounded-lg px-4 py-3 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#c69a53]/50 transition-all font-sans text-sm shadow-inner"
-            placeholder="Enter your full name"
+            className="w-full bg-white border border-[#9c2b2e]/20 rounded-md px-3 py-2.5 text-[#9c2b2e] placeholder-[#9c2b2e]/40 focus:outline-none focus:ring-1 focus:ring-[#9c2b2e] transition-all font-sans text-xs md:text-sm font-bold shadow-sm"
+            placeholder="YOUR FULL NAME"
           />
         </div>
         <div>
-          <label className="block text-[10px] md:text-xs font-sans tracking-[0.2em] uppercase mb-2 text-[#9c2b2e] font-bold">Will you attend?</label>
+          <label className="block text-[9px] md:text-[10px] font-sans tracking-[0.2em] uppercase mb-1.5 text-[#9c2b2e] font-bold">Will you attend?</label>
           <div className="relative">
             <select
               value={attendance}
               onChange={(e) => setAttendance(e.target.value)}
-              className="w-full bg-white/50 border border-[#c69a53]/40 rounded-lg px-4 py-3 text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#c69a53]/50 transition-all appearance-none font-sans text-sm shadow-inner"
+              className="w-full bg-white border border-[#9c2b2e]/20 rounded-md px-3 py-2.5 text-[#9c2b2e] focus:outline-none focus:ring-1 focus:ring-[#9c2b2e] transition-all appearance-none font-sans text-xs md:text-sm font-bold uppercase shadow-sm"
             >
-              <option value="yes">Joyfully Accept</option>
-              <option value="no">Regretfully Decline</option>
+              <option value="yes">JOYFULLY ACCEPT</option>
+              <option value="no">REGRETFULLY DECLINE</option>
             </select>
-            <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-              <svg className="w-4 h-4 text-[#c69a53]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+            <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+              <svg className="w-3.5 h-3.5 text-[#9c2b2e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
             </div>
           </div>
         </div>
         <button
           type="submit"
-          className="w-full mt-6 bg-gradient-to-r from-[#9c2b2e] to-[#7a2224] text-white hover:from-[#802225] hover:to-[#5e191b] rounded-lg py-3.5 uppercase tracking-[0.2em] font-bold text-[10px] md:text-xs transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
+          className="w-full mt-2 bg-[#701618] text-[#F4EFE6] hover:bg-[#520f11] rounded-md py-3 uppercase tracking-[0.15em] font-bold text-[10px] md:text-[11px] transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
         >
-          <span>Send RSVP</span>
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+          <span>SEND RSVP</span>
         </button>
       </form>
     </div>

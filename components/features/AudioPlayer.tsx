@@ -13,28 +13,30 @@ export default function AudioPlayer({ musicUrl, autoplay = true }: { musicUrl: s
     audio.loop = true;
     audioRef.current = audio;
 
-    // Modern browsers block autoplay and log a red NotAllowedError if play() is called before interaction.
-    // We rely solely on the interaction listeners below to start the audio.
-
     const unlockAudio = () => {
-      if (!hasInteracted) {
-        setHasInteracted(true);
-        audio.play().then(() => setIsPlaying(true)).catch(console.error);
-        document.removeEventListener('click', unlockAudio);
-        document.removeEventListener('touchstart', unlockAudio);
+      if (audioRef.current && audioRef.current.paused && autoplay) {
+        audioRef.current.play().then(() => {
+          setIsPlaying(true);
+          // Remove listeners only after successful play
+          document.removeEventListener('click', unlockAudio, true);
+          document.removeEventListener('touchstart', unlockAudio, true);
+        }).catch((err) => {
+          console.log("Autoplay prevented on this interaction:", err);
+        });
       }
     };
 
-    document.addEventListener('click', unlockAudio, { once: true });
-    document.addEventListener('touchstart', unlockAudio, { once: true });
+    // Use capture phase (true) to ensure we catch the interaction even if children call stopPropagation()
+    document.addEventListener('click', unlockAudio, true);
+    document.addEventListener('touchstart', unlockAudio, true);
 
     return () => {
       audio.pause();
       audio.src = '';
-      document.removeEventListener('click', unlockAudio);
-      document.removeEventListener('touchstart', unlockAudio);
+      document.removeEventListener('click', unlockAudio, true);
+      document.removeEventListener('touchstart', unlockAudio, true);
     };
-  }, [musicUrl, autoplay, hasInteracted]);
+  }, [musicUrl, autoplay]);
 
   const togglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();

@@ -7,16 +7,19 @@ export async function generateMetadata() {
   const imageUrl = `${baseUrl}/assets/images/social-share.png`;
 
   const title = `${weddingData.person?.name || 'Kaushiki Satvika'}'s ${weddingData.eventType || 'Birthday Celebration'}`;
+  const date = weddingData.celebrations?.[0]?.date || "May 28, 2026";
+  const time = weddingData.celebrations?.[0]?.time || "07:00 PM";
+  const description = `Join us in celebrating! 🎈 ${date} at ${time}. Click here for event details and to RSVP.`;
 
   return {
     metadataBase: new URL(baseUrl),
     title: title,
-    description: weddingData.messages.inviteText,
+    description: description,
     openGraph: {
       type: 'website',
       url: baseUrl,
       title: title,
-      description: weddingData.messages.inviteText,
+      description: description,
       images: [
         {
           url: imageUrl,
@@ -29,7 +32,7 @@ export async function generateMetadata() {
     twitter: {
       card: 'summary_large_image',
       title: title,
-      description: weddingData.messages.inviteText,
+      description: description,
       images: [imageUrl],
     }
   };

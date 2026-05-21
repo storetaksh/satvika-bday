@@ -52,13 +52,12 @@ const CountdownTimer = ({ targetDate }: { targetDate: string }) => {
         <div className="flex justify-center items-center gap-2 md:gap-4 my-6 w-full max-w-sm mx-auto">
             {Object.entries(timeLeft).map(([unit, value], index) => (
                 <React.Fragment key={unit}>
-                    <div className="flex flex-col items-center justify-center p-2 min-w-[50px] md:min-w-[65px] border border-[#c69a53]/40 rounded-lg shadow-sm relative overflow-hidden group">
-                        <div className="absolute inset-0 bg-[#c69a53]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                        <span className="font-serif text-xl md:text-2xl mb-1 text-stone-800">{value.toString().padStart(2, '0')}</span>
-                        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#c69a53]/40 to-transparent mb-1"></div>
-                        <span className="font-sans text-[7px] md:text-[9px] uppercase tracking-widest text-stone-500">{unit}</span>
+                    <div className="flex flex-col items-center justify-center p-3 min-w-[55px] md:min-w-[75px] border border-[#F4EFE6]/30 rounded-md bg-[#F4EFE6]/5 shadow-sm relative overflow-hidden group">
+                        <span className="font-sans font-bold text-2xl md:text-3xl mb-1 text-[#F4EFE6]">{value.toString().padStart(2, '0')}</span>
+                        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#F4EFE6]/20 to-transparent mb-1.5"></div>
+                        <span className="font-sans text-[8px] md:text-[10px] uppercase tracking-widest text-[#F4EFE6]/70 font-semibold">{unit}</span>
                     </div>
-                    {index < 3 && <div className="font-serif text-xl md:text-2xl pb-3 text-stone-400">:</div>}
+                    {index < 3 && <span className="text-[#F4EFE6]/40 text-lg mb-4 animate-pulse">:</span>}
                 </React.Fragment>
             ))}
         </div>
@@ -282,51 +281,26 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
             <div
                 ref={scrollContainerRef}
                 onScroll={handleScroll}
-                className={`w-full relative shadow-2xl rounded-sm overflow-x-hidden snap-y snap-mandatory scroll-smooth ${isOpen ? 'overflow-y-auto' : 'overflow-y-hidden'} ${t.bg}`}
+                className={`w-full relative shadow-2xl rounded-sm overflow-x-hidden snap-y snap-mandatory scroll-smooth ${isOpen ? 'overflow-y-auto' : 'overflow-y-hidden'} bg-[#F1EEE5] border-l-[6px] border-r-[6px] border-[#c69a53]`}
                 style={{ height: "90dvh" }}
             >
-                {/* STATIC BACKGROUND & FRAME EXPERIMENT */}
-                <div className={`sticky top-0 left-0 w-full h-[90dvh] z-0 pointer-events-none overflow-hidden ${t.bg}`}>
-                    {/* Flower Animations Styles */}
-                    <FlowerAnimations />
+                {/* STATIC BACKGROUND */}
+                <div className="sticky top-0 left-0 w-full h-[90dvh] z-0 pointer-events-none overflow-hidden">
+                    
+                    {/* RED ARCH BACKGROUND */}
+                    <div className="absolute top-[8vh] left-2 right-2 bottom-0 md:left-6 md:right-6 bg-[#9c2b2e] rounded-t-full shadow-[inset_0_0_20px_rgba(0,0,0,0.3)] flex flex-col items-center">
+                        {/* INNER GOLDEN BORDER */}
+                        <div className="absolute inset-2 md:inset-4 border border-[#c69a53]/60 rounded-t-full pointer-events-none"></div>
 
-                    {/* TOP LEFT RED BOW */}
-                    <div className="absolute -left-2 -top-2 w-32 h-32 md:w-44 md:h-44 z-10 pointer-events-none -rotate-12 mix-blend-multiply opacity-90 drop-shadow-sm">
-                        <img src="/assets/images/red_bow_corner.webp" className="w-full h-full object-contain" alt="Red Bow" />
-                    </div>
+                        {/* LEFT BOW */}
+                        <div className="absolute -left-2 -top-2 md:-left-4 md:-top-4 w-32 h-32 md:w-48 md:h-48 z-10 pointer-events-none rotate-[-15deg] drop-shadow-lg">
+                            <img src="/assets/images/red_bow_corner.webp" className="w-full h-full object-contain" alt="Red Bow" />
+                        </div>
 
-                    {/* TOP RIGHT RED BOW */}
-                    <div className="absolute -right-2 -top-2 w-32 h-32 md:w-44 md:h-44 z-10 pointer-events-none rotate-12 mix-blend-multiply opacity-90 drop-shadow-sm" style={{ transform: 'scaleX(-1) rotate(-12deg)' }}>
-                        <img src="/assets/images/red_bow_corner.webp" className="w-full h-full object-contain" alt="Red Bow" />
-                    </div>
-
-
-                    {/* VINTAGE ORNATE FRAME */}
-                    <div className="absolute inset-5 md:inset-8 border-[0.5px] border-[#c69a53]/60 pointer-events-none z-0">
-                        {/* Top Left SVG Corner */}
-                        <svg className="absolute -top-[11px] -left-[11px] w-6 h-6 text-[#c69a53]/60" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M 0 50 Q 50 50 50 0 M 50 50 Q 100 50 50 100" />
-                            <circle cx="50" cy="50" r="40" strokeDasharray="5,5" opacity="0.5" />
-                            <circle cx="50" cy="50" r="2" fill="currentColor" />
-                        </svg>
-                        {/* Top Right SVG Corner */}
-                        <svg className="absolute -top-[11px] -right-[11px] w-6 h-6 text-[#c69a53]/60 transform rotate-90" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M 0 50 Q 50 50 50 0 M 50 50 Q 100 50 50 100" />
-                            <circle cx="50" cy="50" r="40" strokeDasharray="5,5" opacity="0.5" />
-                            <circle cx="50" cy="50" r="2" fill="currentColor" />
-                        </svg>
-                        {/* Bottom Left SVG Corner */}
-                        <svg className="absolute -bottom-[11px] -left-[11px] w-6 h-6 text-[#c69a53]/60 transform -rotate-90" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M 0 50 Q 50 50 50 0 M 50 50 Q 100 50 50 100" />
-                            <circle cx="50" cy="50" r="40" strokeDasharray="5,5" opacity="0.5" />
-                            <circle cx="50" cy="50" r="2" fill="currentColor" />
-                        </svg>
-                        {/* Bottom Right SVG Corner */}
-                        <svg className="absolute -bottom-[11px] -right-[11px] w-6 h-6 text-[#c69a53]/60 transform rotate-180" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M 0 50 Q 50 50 50 0 M 50 50 Q 100 50 50 100" />
-                            <circle cx="50" cy="50" r="40" strokeDasharray="5,5" opacity="0.5" />
-                            <circle cx="50" cy="50" r="2" fill="currentColor" />
-                        </svg>
+                        {/* RIGHT BOW */}
+                        <div className="absolute -right-2 -top-2 md:-right-4 md:-top-4 w-32 h-32 md:w-48 md:h-48 z-10 pointer-events-none rotate-[15deg] drop-shadow-lg" style={{ transform: 'scaleX(-1) rotate(-15deg)' }}>
+                            <img src="/assets/images/red_bow_corner.webp" className="w-full h-full object-contain" alt="Red Bow" />
+                        </div>
                     </div>
                 </div>
 
@@ -334,122 +308,139 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
                 <div className="sticky top-0 left-0 w-full h-[90dvh] z-10 flex flex-col items-center justify-center p-6 md:p-8 -mt-[90dvh]">
 
                     {/* SECTION 0: THE INTRO */}
-                    <div className={`absolute inset-0 pt-20 flex flex-col items-center justify-start text-center px-10 transition-all duration-1000 ease-out z-20
+                    <div className={`absolute inset-0 pt-[15vh] pb-32 md:pb-24 flex flex-col items-center justify-start text-center px-6 md:px-10 transition-all duration-1000 ease-out z-20
                         ${activeIndex === 0
                             ? (isUnfolded ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-8 pointer-events-none")
                             : "opacity-0 -translate-y-8 pointer-events-none"}`}
                     >
-                        <p className={`font-serif uppercase tracking-[0.25em] text-[8px] md:text-[10px] mt-12 mb-4 font-bold ${t.textMuted}`}>
-                            YOU ARE CORDIALLY INVITED TO
+                        <p className={`font-sans uppercase tracking-[0.4em] text-[9px] md:text-[11px] mt-8 mb-6 font-semibold text-[#F4EFE6]/90`}>
+                            YOU ARE INVITED TO
                         </p>
 
-                        <h1 className={`font-script text-[64px] md:text-[80px] leading-[1] drop-shadow-sm mb-2 text-[#9c2b2e]`}>
+                        <h1 className={`font-serif uppercase tracking-[0.1em] text-[30px] md:text-[38px] font-black mb-4 text-[#E6C27A] leading-tight drop-shadow-md`}>
                             Kaushiki Satvika's
                         </h1>
 
-                        <h2 className={`font-serif uppercase tracking-[0.2em] text-lg md:text-xl font-bold drop-shadow-sm mb-6 ${t.textMuted}`}>
-                            Birthday Celebration
+                        <h2 className={`font-script text-[60px] md:text-[80px] leading-[0.7] drop-shadow-sm text-[#F4EFE6] mb-3`}>
+                            Birthday
                         </h2>
+                        
+                        <h3 className={`font-script text-[45px] md:text-[60px] leading-[0.8] drop-shadow-sm mb-10 text-[#F4EFE6]`}>
+                            party
+                        </h3>
 
-                        <p className={`font-sans font-light tracking-[0.05em] text-[11px] md:text-sm leading-loose max-w-[280px] md:max-w-md ${t.textMuted} mb-6 italic`}>
-                            Another year older, another year bolder!<br />
-                            Join us for an evening filled with laughter, <br />
-                            good company, and unforgettable memories <br />
-                            as we celebrate Kaushiki's special day.
+                        <p className={`font-serif tracking-[0.05em] text-[13px] md:text-[15px] leading-relaxed max-w-[300px] md:max-w-md text-[#F4EFE6]/90 mb-8`}>
+                            Please join us for a magnificent evening of joy, laughter, and celebration as Kaushiki Satvika marks another beautiful journey around the sun. Let's create unforgettable memories together!
                         </p>
 
-                        <div className={`mt-4 font-serif uppercase tracking-[0.2em] text-lg md:text-xl font-bold text-[#c69a53] drop-shadow-sm`}>
-                            {weddingData?.celebrations?.[0]?.date || "May 28, 2026"}
+                        <div className={`font-sans uppercase tracking-[0.2em] text-[11px] md:text-[13px] font-bold text-[#F4EFE6]/90 mb-3`}>
+                            AT 07:00 PM ONWARDS
+                        </div>
+
+                        <div className={`font-sans uppercase tracking-[0.15em] text-[20px] md:text-[24px] font-black text-[#E6C27A] drop-shadow-sm`}>
+                            {weddingData?.celebrations?.[0]?.date || "MAY 28, 2026"}
                         </div>
                     </div>
 
                     {/* SECTION 1: THE EVENT DETAILS */}
-                    <div className={`absolute inset-0 pt-10 pb-16 flex flex-col items-center justify-center text-center px-8 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 1 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
-                        <div className={`w-full h-4 bg-[url('/assets/images/line-break.png')] bg-contain bg-center bg-no-repeat mb-6 opacity-70`} />
+                    <div className={`absolute inset-0 pt-[15vh] pb-32 md:pb-24 flex flex-col items-center justify-center text-center px-6 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 1 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
+                        <h2 className={`font-sans uppercase tracking-[0.2em] text-[28px] md:text-[36px] font-bold text-[#F4EFE6] mb-2 md:mb-4`}>
+                            WHEN &amp; WHERE
+                        </h2>
+                        
+                        <p className={`font-sans text-[12px] md:text-[14px] leading-relaxed text-[#F4EFE6]/90 max-w-[280px] md:max-w-xs mx-auto mb-6 md:mb-10`}>
+                            We cannot wait to share this beautiful evening with our closest friends and family.
+                        </p>
 
-                        <p className={`font-script text-4xl md:text-5xl mb-6 text-[#9c2b2e]`}>When & Where</p>
-
-                        <div className={`p-6 w-full max-w-sm rounded-lg bg-white/40 shadow-sm border border-[#c69a53]/20 backdrop-blur-sm`}>
-                            <div className="flex flex-col items-center gap-2 mb-6">
-                                <Calendar className={`w-5 h-5 text-[#9c2b2e]`} strokeWidth={1.5} />
-                                <div className={`font-sans font-light tracking-widest text-xs md:text-sm text-stone-600 mt-1`}>
-                                    <span className={`font-serif uppercase tracking-widest text-base md:text-lg font-bold text-stone-800`}>{weddingData?.celebrations?.[0]?.date || "May 28, 2026"}</span><br />
-                                    {weddingData?.celebrations?.[0]?.time || "07:00 PM Onwards"}
-                                </div>
+                        <div className={`w-full max-w-sm flex flex-col items-center gap-6 md:gap-10`}>
+                            {/* Calendar Block */}
+                            <div className="flex flex-col items-center">
+                                <Calendar className="w-5 h-5 md:w-6 md:h-6 text-[#E6C27A] mb-3" strokeWidth={1.5} />
+                                <span className={`font-sans uppercase tracking-[0.15em] text-[16px] md:text-[18px] font-bold text-[#F4EFE6] mb-1`}>
+                                    {weddingData?.celebrations?.[0]?.date || "MAY 28, 2026"}
+                                </span>
+                                <span className={`font-sans text-[12px] md:text-[14px] text-[#F4EFE6]/80 mb-4`}>
+                                    {weddingData?.celebrations?.[0]?.time || "07:00 PM onwards"}
+                                </span>
                                 <a
                                     href={generateCalendarLink(weddingData?.celebrations?.[0])}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`mt-2 px-5 py-2.5 rounded-full text-[9px] md:text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 bg-[#F1EEE5] text-[#9c2b2e] border border-[#9c2b2e]/20 hover:bg-[#9c2b2e] hover:text-white group`}
+                                    className={`px-8 py-3.5 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.15em] font-bold bg-[#F4EFE6] text-[#9c2b2e] hover:bg-[#E6C27A] transition-colors flex items-center justify-center gap-2.5 shadow-lg active:scale-95`}
                                 >
-                                    <Calendar className="w-3 h-3 md:w-3.5 md:h-3.5 group-hover:text-white" />
-                                    Add to Calendar
+                                    <Calendar className="w-4 h-4" />
+                                    ADD TO CALENDAR
                                 </a>
                             </div>
 
-                            <div className={`w-16 h-px mx-auto mb-6 bg-gradient-to-r from-transparent via-[#c69a53]/40 to-transparent`}></div>
-
-                            <div className="flex flex-col items-center gap-2">
-                                <MapPin className={`w-5 h-5 text-[#9c2b2e]`} strokeWidth={1.5} />
-                                <div className={`font-sans font-light tracking-wide text-xs md:text-sm text-stone-600 mt-1`}>
-                                    <span className={`font-serif uppercase tracking-widest text-base md:text-lg font-bold text-stone-800`}>Venue</span><br />
-                                    3rd floor Indu Niketan, near Basawan park,<br/>
-                                    S.K. Puri, Boring canal road patna-800013
-                                </div>
+                            {/* Location Block */}
+                            <div className="flex flex-col items-center">
+                                <MapPin className="w-5 h-5 md:w-6 md:h-6 text-[#E6C27A] mb-3" strokeWidth={1.5} />
+                                <span className={`font-sans uppercase tracking-[0.15em] text-[15px] md:text-[17px] font-bold text-[#F4EFE6] mb-1 leading-tight max-w-[250px] md:max-w-xs`}>
+                                    INDU NIKETAN, PATNA
+                                </span>
+                                <span className={`font-sans text-[12px] md:text-[14px] text-[#F4EFE6]/80 mb-4 text-center max-w-[280px]`}>
+                                    3rd Floor, Near Basawan Park,<br/>S.K. Puri, Boring Canal Road, Patna - 800013
+                                </span>
                                 <a
                                     href={weddingData?.celebrations?.[0]?.googleMapsUrl || "https://maps.app.goo.gl/GHAGUH5AQbpnQeEz8"}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`mt-2 px-5 py-2.5 rounded-full text-[9px] md:text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 bg-[#F1EEE5] text-[#9c2b2e] border border-[#9c2b2e]/20 hover:bg-[#9c2b2e] hover:text-white group`}
+                                    className={`px-8 py-3.5 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.15em] font-bold bg-[#F4EFE6] text-[#9c2b2e] hover:bg-[#E6C27A] transition-colors flex items-center justify-center gap-2.5 shadow-lg active:scale-95`}
                                 >
-                                    <MapPin className="w-3 h-3 md:w-3.5 md:h-3.5 group-hover:text-white" />
-                                    Get Directions
+                                    <MapPin className="w-4 h-4" />
+                                    GET DIRECTIONS
                                 </a>
                             </div>
                         </div>
-
-                        <div className={`w-full h-4 bg-[url('/assets/images/line-break.png')] bg-contain bg-center bg-no-repeat mt-6 opacity-70`} />
                     </div>
 
                     {/* SECTION 2: RSVP & WISHES */}
-                    <div className={`absolute inset-0 pt-16 pb-16 flex flex-col items-center justify-center text-center px-8 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 2 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
-                        <h2 className={`font-script text-5xl md:text-6xl mb-4 drop-shadow-sm text-[#9c2b2e]`}>RSVP</h2>
+                    <div className={`absolute inset-0 pt-[15vh] pb-32 md:pb-24 flex flex-col items-center justify-center text-center px-6 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 2 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
+                        <h3 className={`font-sans uppercase tracking-[0.2em] text-[10px] md:text-[12px] text-[#F4EFE6]/80 mb-2 font-bold mt-4 md:mt-0`}>BIRTHDAY</h3>
+                        <h2 className={`font-sans uppercase tracking-[0.2em] text-[36px] md:text-[42px] font-bold text-[#F4EFE6] mb-3 md:mb-4`}>
+                            RSVP
+                        </h2>
                         
-                        <div className="mb-4">
+                        <p className={`font-sans text-[12px] md:text-[14px] leading-relaxed text-[#F4EFE6]/90 max-w-[280px] md:max-w-xs mx-auto mb-8`}>
+                            We would be thrilled to have you join us. Please let us know if you can make it.
+                        </p>
+
+                        <div className="w-full max-w-sm mb-8">
                             <RSVPForm weddingData={weddingData} />
                         </div>
 
-                        <div className={`w-32 h-px mx-auto my-6 bg-gradient-to-r from-transparent via-[#c69a53]/60 to-transparent`}></div>
+                        <div className={`w-16 h-[1px] mx-auto mb-8 bg-[#F4EFE6]/30`}></div>
 
-                        <p className={`font-sans font-light text-xs md:text-sm tracking-wide leading-relaxed max-w-[280px] md:max-w-xs mb-2 text-stone-600`}>
-                            Share your warmest wishes
+                        <p className={`font-sans uppercase tracking-[0.15em] text-[10px] md:text-[11px] text-[#F4EFE6]/80 mb-2 font-bold`}>
+                            SHARE YOUR WARMEST WISHES
                         </p>
                         <a 
-                            href={`https://wa.me/${weddingData?.contact?.whatsapp || '919097785207'}?text=${encodeURIComponent("Happy Birthday Kaushiki Satvika! 🎉 Wishing you all the best...")}`}
+                            href={`https://wa.me/${weddingData?.contact?.whatsapp || '916200624004'}?text=${encodeURIComponent("Happy Birthday Kaushiki Satvika! 🎉 Wishing you all the best...")}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-serif text-sm md:text-base font-bold text-[#c69a53] underline decoration-1 underline-offset-4 hover:text-[#9c2b2e] hover:decoration-[#9c2b2e] transition-colors"
+                            className="font-sans uppercase text-[11px] md:text-[12px] font-bold text-[#F4EFE6] underline decoration-[1.5px] underline-offset-4 hover:text-[#E6C27A] transition-colors tracking-widest"
                         >
-                            Send your Message Here
+                            SEND YOUR MESSAGE HERE
                         </a>
                     </div>
 
                     {/* SECTION 3: TIMER & CLOSE */}
-                    <div className={`absolute inset-0 pt-16 pb-16 flex flex-col items-center justify-center text-center px-8 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 3 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
-                        <div className="p-8 w-full max-w-sm rounded-xl bg-white/40 shadow-[0_0_15px_rgba(198,154,83,0.3)] border-2 border-[#c69a53] backdrop-blur-sm relative overflow-hidden group">
-                            {/* Golden shiny animated border effect */}
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-                            
-                            <p className={`font-script text-4xl md:text-5xl mb-4 text-[#9c2b2e]`}>The Countdown</p>
-                            
-                            <div className={`mt-2 mb-6 font-serif uppercase tracking-[0.2em] text-lg md:text-xl font-bold text-[#c69a53]`}>
-                                {weddingData?.celebrations?.[0]?.date || "May 28, 2026"}
-                            </div>
+                    <div className={`absolute inset-0 pt-[15vh] pb-32 md:pb-24 flex flex-col items-center justify-center text-center px-6 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 3 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
+                        <h3 className={`font-sans uppercase tracking-[0.2em] text-[10px] md:text-[12px] text-[#F4EFE6]/80 mb-2 font-bold`}>COUNTDOWN</h3>
+                        <h2 className={`font-sans uppercase tracking-[0.15em] text-[28px] md:text-[36px] font-bold text-[#F4EFE6] mb-8`}>
+                            {weddingData?.celebrations?.[0]?.date || "MAY 28, 2026"}
+                        </h2>
 
+                        <div className="w-full max-w-sm mb-8">
                             <CountdownTimer targetDate={weddingData?.celebrations?.[0]?.date || "2026-05-28T19:00:00"} />
-                            
-                            <h3 className={`font-script text-3xl md:text-4xl mt-6 text-stone-800 opacity-80`}>See you there</h3>
                         </div>
+
+                        <p className={`font-sans text-[12px] md:text-[14px] leading-relaxed text-[#F4EFE6]/90 max-w-[280px] md:max-w-xs mx-auto mb-8`}>
+                            We can't wait to celebrate this wonderful milestone with you. Thank you for being a special part of Kaushiki's life!
+                        </p>
+                        
+                        <h3 className={`font-script text-[50px] md:text-[60px] text-[#E6C27A] drop-shadow-sm`}>See you there</h3>
 
                         {/* HALF SEAL FOR CLOSING */}
                         <div className="absolute bottom-[-30px] md:bottom-[-40px] left-1/2 -translate-x-1/2 z-50">
@@ -467,7 +458,7 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
                                 <div className="absolute inset-[-25px] md:inset-[-30px] z-0 pointer-events-none transition-opacity duration-1000 opacity-70 group-hover:opacity-100">
                                     <svg viewBox="0 0 200 200" className="w-full h-full animate-spin-slow origin-center overflow-visible">
                                         <path id="closeCirclePath" d="M 100, 100 m -85, 0 a 85,85 0 1,1 170,0 a 85,85 0 1,1 -170,0" fill="none" />
-                                        <text className={`text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] pointer-events-none ${t.sealOrbit}`}>
+                                        <text className={`text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] pointer-events-none fill-[#F4EFE6]`}>
                                             <textPath href="#closeCirclePath" startOffset="25%" textAnchor="middle">
                                                 • Press here to reset •
                                             </textPath>
@@ -487,16 +478,16 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
                             <div className={`transition-all duration-700 flex flex-col items-center ${activeIndex === totalSections - 1 || !isUnfolded ? 'opacity-0 translate-y-4 pointer-events-none' : 'opacity-100 translate-y-0 pointer-events-auto'}`}>
                                 <button
                                     onClick={scrollToNext}
-                                    className={`flex flex-row items-center justify-center group backdrop-blur-md px-5 py-2.5 rounded-full shadow-md transition-all active:scale-95 ${t.navBtnBg} cursor-pointer select-none mb-1`}
+                                    className={`flex flex-row items-center justify-center group backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg transition-all active:scale-95 bg-[#E6C27A] cursor-pointer select-none mb-2`}
                                     style={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
                                 >
-                                    <span className={`text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold ${t.navBtnText} pointer-events-none flex items-center gap-2`}>
-                                        <ChevronDown className={`w-3 h-3 animate-bounce ${t.navBtnIcon} pointer-events-none`} strokeWidth={2.5} />
+                                    <span className={`text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold text-[#6B0D1E] pointer-events-none flex items-center gap-2`}>
+                                        <ChevronDown className={`w-3 h-3 animate-bounce text-[#6B0D1E] pointer-events-none`} strokeWidth={2.5} />
                                         <span>{activeIndex === 0 ? "Tap to Read" : "Tap for More"}</span>
-                                        <ChevronDown className={`w-3 h-3 animate-bounce ${t.navBtnIcon} pointer-events-none`} strokeWidth={2.5} />
+                                        <ChevronDown className={`w-3 h-3 animate-bounce text-[#6B0D1E] pointer-events-none`} strokeWidth={2.5} />
                                     </span>
                                 </button>
-                                <span className={`text-[7px] md:text-[9px] uppercase font-sans tracking-[0.2em] opacity-80 ${t.textMuted} pointer-events-none`}>
+                                <span className={`text-[8px] md:text-[10px] uppercase font-sans tracking-[0.2em] opacity-80 text-[#F4EFE6] pointer-events-none`}>
                                     Or swipe to explore
                                 </span>
                             </div>
