@@ -1,6 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { MapPin, Calendar, ChevronDown } from "lucide-react";
-import RSVPForm from "./features/RSVPForm";
+import { MapPin, Calendar, ChevronDown, Phone, MessageCircle } from "lucide-react";
 
 const FlowerAnimations = () => (
     <style dangerouslySetInnerHTML={{
@@ -187,6 +186,10 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
 
     const groomFirstName = weddingData?.couple?.groom?.name?.split(' ')[0] || 'William';
     const brideFirstName = weddingData?.couple?.bride?.name?.split(' ')[0] || 'Josephine';
+
+    const rsvpName = weddingData?.contact?.rsvp?.name || "Subodh Verma";
+    const rsvpPhone = weddingData?.contact?.rsvp?.phone || "8709595001";
+    const rsvpWhatsapp = weddingData?.contact?.rsvp?.whatsapp || "918709595001";
 
     const generateCalendarLink = (celebration: any) => {
         if (!celebration) return "#";
@@ -399,15 +402,32 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
                     <div className={`absolute inset-0 pt-[15vh] pb-32 md:pb-24 flex flex-col items-center justify-center text-center px-6 md:px-10 transition-all duration-1000 ease-out ${activeIndex === 2 ? "opacity-100 translate-y-0 pointer-events-auto delay-200" : "opacity-0 translate-y-8 pointer-events-none"}`}>
                         <h3 className={`font-sans uppercase tracking-[0.2em] text-[10px] md:text-[12px] text-[#F4EFE6]/80 mb-2 font-bold mt-4 md:mt-0`}>BIRTHDAY</h3>
                         <h2 className={`font-sans uppercase tracking-[0.2em] text-[36px] md:text-[42px] font-bold text-[#F4EFE6] mb-3 md:mb-4`}>
-                            RSVP
+                            REACH OUT
                         </h2>
                         
-                        <p className={`font-sans text-[12px] md:text-[14px] leading-relaxed text-[#F4EFE6]/90 max-w-[280px] md:max-w-xs mx-auto mb-8`}>
-                            We would be thrilled to have you join us. Please let us know if you can make it.
+                        <p className={`font-sans text-[12px] md:text-[14px] leading-relaxed text-[#F4EFE6]/90 max-w-[280px] md:max-w-xs mx-auto mb-6`}>
+                            We would be thrilled to have you join us. Please contact us to confirm your attendance.
                         </p>
 
-                        <div className="w-full max-w-sm mb-8">
-                            <RSVPForm weddingData={weddingData} />
+                        <div className="w-full max-w-sm mx-auto p-5 md:p-6 bg-[#F4EFE6] rounded-xl shadow-xl border border-[#c69a53]/20 flex flex-col items-center text-center mb-8">
+                            <div className="w-12 h-12 rounded-full bg-[#9c2b2e]/10 flex items-center justify-center mb-3">
+                                <Phone className="w-5 h-5 text-[#9c2b2e]" strokeWidth={1.5} />
+                            </div>
+                            
+                            <span className="font-sans text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold text-[#9c2b2e]/80 mb-1">
+                                PLEASE CONTACT
+                            </span>
+                            
+                            <h4 className="font-sans text-lg md:text-xl font-bold text-[#9c2b2e] mb-0.5">
+                                {rsvpName}
+                            </h4>
+                            
+                            <a 
+                                href={`tel:${rsvpPhone}`}
+                                className="font-sans text-sm md:text-base font-semibold text-[#c69a53] hover:text-[#9c2b2e] transition-colors"
+                            >
+                                +91 {rsvpPhone}
+                            </a>
                         </div>
 
                         <div className={`w-16 h-[1px] mx-auto mb-8 bg-[#F4EFE6]/30`}></div>
@@ -416,7 +436,7 @@ export default function Letter({ isOpen, onClose, className, weddingData }: { is
                             SHARE YOUR WARMEST WISHES
                         </p>
                         <a 
-                            href={`https://wa.me/${weddingData?.contact?.whatsapp || '916200624004'}?text=${encodeURIComponent("Happy Birthday Kaushiki Satvika! 🎉 Wishing you all the best...")}`}
+                            href={`https://wa.me/${weddingData?.contact?.whatsapp || '918709595001'}?text=${encodeURIComponent("Happy Birthday Kaushiki Satvika! 🎉 Wishing you all the best...")}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="font-sans uppercase text-[11px] md:text-[12px] font-bold text-[#F4EFE6] underline decoration-[1.5px] underline-offset-4 hover:text-[#E6C27A] transition-colors tracking-widest"
